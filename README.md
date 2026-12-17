@@ -20,4 +20,13 @@ git clone https://github.com/gian-dot/motion-senior.git ~/.claude/skills/motion-
 | `references/naturalidade-ia.md` | Câmera sobre still, parallax, image-to-video com direção de ator, textura |
 | `references/transicoes.md` | Transições motivadas e câmera como recurso de transição |
 | `references/repertorio-visual.md` | Fontes de referência e estéticas nomeadas |
-| `references/revisao.md` | Checklist de revisão antes de entregar |
+| `references/direcao.md` | Brief, tom, spec de linguagem de movimento (no máximo 2 curvas, unidade-base, família de transição), hierarquia, restrição, notas por plano, mapa de energia |
+| `references/tipos-de-peca.md` | Lógica própria de grafismo sobre fala (orador / overlay / cobertura e tempo por elemento), gráfico e número, infográfico |
+| `references/revisao.md` | Checklist de revisão antes de entregar, folha de contato, "cara de IA", conferência do arquivo exportado |
+| `scripts/contact-sheet.sh` | Folha de contato de um vídeo ou de quadros (precisa de ffmpeg) |
+| `scripts/probe-mp4.sh` | Confere resolução, codec, fps, duração e áudio do arquivo exportado (ffprobe) |
+| `scripts/alfa-mov.sh` | Confere que um MOV/WebM transparente tem alfa e começa e termina vazio |
+
+## Créditos
+
+A spec de linguagem de movimento, a regra do 1/3, o orçamento de tempo de gráficos e os scripts de verificação foram adaptados de [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) (MIT, © 2026 iart.ai), reescritos para vídeo editorial em português.

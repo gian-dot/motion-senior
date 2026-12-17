@@ -75,6 +75,14 @@ tl.to(c, { v: 33, duration: 1.4, ease: "expo.out",
 Estado inicial com `tl.set(..., 0)`; em `fromTo` posterior ao frame 0 usar `immediateRender: false`.
 - Hold nunca é parado: drift de 1–3 % de escala ou 8–20 px ao longo do hold (`sine.inOut` ou linear muito lento), grão animado e câmera respirando.
 
+## Distância, simultaneidade e número
+
+- **Duração pela distância:** `duração ≈ base × (distância ÷ distância-base)^0,5`. Base 0,5 s a 200 px → 800 px dá 0,5 × √4 = 1,0 s. Meia-raiz impede que movimento longo vire arrastado e ainda dá mais tempo que o curto.
+- **Regra do 1/3, distância:** nenhum elemento percorre mais de ~1/3 da tela sem keyframe intermediário (mudança de escala/opacidade, parada, curva). Deslize longo e contínuo parece "o template se mexeu", não "algo aconteceu".
+- **Regra do 1/3, simultaneidade:** com 3+ elementos, no máximo ~1/3 em movimento ao mesmo tempo; o resto segura ou vira ambiente. Tudo junto é ruído sem foco.
+- **Soma do stagger:** `total = (n − 1) × intervalo + duração de um item`. Se passa de ~0,8 s num grupo, encurtar o intervalo ou escalonar pela distância até a origem.
+- **Número que o público lê:** sem overshoot; ease no *valor* (`expo.out`/`power3.out`), nunca linear (exceto relógio/ano); parado ≥ 0,5 s depois de assentar; a legenda entra depois da contagem terminar, não durante.
+
 ## Ritmo
 
 - Alternar rápido/lento entre cenas e dentro da cena (tensão → liberação). Peça em que tudo tem o mesmo andamento é monótona, mesmo bem animada.
